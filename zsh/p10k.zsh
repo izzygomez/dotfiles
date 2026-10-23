@@ -345,9 +345,9 @@ local baby_blue='152' # converted from hex '#ADD8E6', which is what I used in
     # VCS_STATUS_* parameters are set by gitstatus plugin. See reference:
     # https://github.com/romkatv/gitstatus/blob/master/gitstatus.plugin.zsh.
 
-    # Max length for branch/tag names before truncation. Names longer than this
-    # will show the first half … last half with an ellipsis in the middle.
-    typeset -g POWERLEVEL9K_VCS_BRANCH_NAME_MAX_LENGTH=64
+    # Max length for tag names before truncation. Names longer than this will
+    # show the first half … last half with an ellipsis in the middle. Branch
+    # names are never truncated, so that they can be copied from the prompt.
     typeset -g POWERLEVEL9K_VCS_TAG_NAME_MAX_LENGTH=64
 
     function my_git_formatter() {
@@ -380,11 +380,6 @@ local baby_blue='152' # converted from hex '#ADD8E6', which is what I used in
 
         if [[ -n $VCS_STATUS_LOCAL_BRANCH ]]; then
             local branch=${(V)VCS_STATUS_LOCAL_BRANCH}
-            # If local branch name exceeds max length, truncate with ellipsis in middle.
-            # Tip: To always show local branch name in full without truncation, delete the next line.
-            local branch_max=$POWERLEVEL9K_VCS_BRANCH_NAME_MAX_LENGTH
-            local branch_trunc_idx=$((branch_max / 2))
-            (($#branch > branch_max)) && branch[branch_trunc_idx+1,-branch_trunc_idx-1]="…"
             res+="${clean}${(g::)POWERLEVEL9K_VCS_BRANCH_ICON}${branch//\%/%%}"
         fi
 
