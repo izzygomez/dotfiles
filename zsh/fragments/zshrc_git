@@ -25,21 +25,26 @@ alias gdcast='git --no-pager diff --cached --stat'
 # [2] https://github.com/sindresorhus/pure
 __git_fetch_bg() {
     # Only run if we're in a git repo
-    local git_root
-    git_root=$(git rev-parse --show-toplevel 2>/dev/null) || return
+    local git_dir
+    git_dir=$(git rev-parse --absolute-git-dir 2>/dev/null) || return
 
-    # Use FETCH_HEAD timestamp to avoid fetching too frequently
-    local fetch_marker="${git_root}/.git/FETCH_HEAD"
+    # Use our own stamp file's timestamp to avoid fetching too frequently.
+    # FETCH_HEAD can't be the marker, because this fetch doesn't write it.
+    local stamp="${git_dir}/bg-fetch-stamp"
     local cooldown=3 # 3 seconds cooldown (pure fetches frequently)
 
-    if [[ -f $fetch_marker ]]; then
-        local last_fetch=$(stat -f %m "$fetch_marker" 2>/dev/null || stat -c %Y "$fetch_marker" 2>/dev/null)
+    if [[ -f $stamp ]]; then
+        local last_fetch=$(stat -f %m "$stamp" 2>/dev/null || stat -c %Y "$stamp" 2>/dev/null)
         local now=$(date +%s)
         ((now - last_fetch < cooldown)) && return
     fi
+    touch "$stamp"
 
-    # Fetch in background silently, as subshell so it doesn't show in jobs
-    (git fetch --quiet &>/dev/null &)
+    # Fetch in background silently, as subshell so it doesn't show in jobs.
+    # --no-write-fetch-head keeps this off FETCH_HEAD. Otherwise a `git pull`
+    # that runs during this fetch finds the branch listed twice there & dies
+    # with "fatal: Cannot fast-forward to multiple branches."
+    (git fetch --quiet --no-write-fetch-head &>/dev/null &)
 }
 # Run on precmd (before every prompt, like pure does)
 autoload -Uz add-zsh-hook
