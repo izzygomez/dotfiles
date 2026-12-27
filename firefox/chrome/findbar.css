@@ -3,7 +3,7 @@
  * since made some additional changes.
  *
  * Note that to make the findbar float on the top-right instead of the top-left,
- * I had to define a new preference `userchrome.floating-findbar-on-right.enabled`
+ * I had to define a new preference `userchrome.floating-findbar-on-right.enabled`
  * in `about:config` & set it to `true`.
  *
  * [1] https://github.com/MrOtherGuy/firefox-csshacks/blob/master/chrome/floating_findbar_on_top.css
@@ -11,7 +11,6 @@
 
 findbar {
   order: -1;
-  margin-bottom: -33px;
   position: relative;
   border-top: none !important;
   padding: 0 !important;
@@ -22,10 +21,16 @@ findbar {
   pointer-events: none;
   z-index: 1;
   white-space: nowrap;
+  grid-area: notificationbox !important;
+  margin-bottom: calc(0px - var(--findbar-height, 34px));
 }
 
 .findbar-container > .findbar-find-fast {
-  padding: var(--toolbarbutton-inner-padding) 1px;
+  padding: var(
+      --toolbarbutton-padding-inner,
+      var(--toolbarbutton-inner-padding)
+    )
+    1px;
   margin: 0 !important;
 }
 
@@ -37,11 +42,21 @@ findbar > .findbar-container,
 findbar > .close-icon {
   border: 1px solid var(--chrome-content-separator-color);
   border-width: 0 0 1px 0px;
-  background-color: var(--lwt-accent-color) !important;
+  background-color: var(
+    --lwt-accent-color,
+    var(--toolbox-background-color, var(--toolbox-bgcolor))
+  ) !important;
   background-image:
-    linear-gradient(var(--toolbar-bgcolor), var(--toolbar-bgcolor)),
+    linear-gradient(
+      var(--toolbar-background-color, var(--toolbar-bgcolor)),
+      var(--toolbar-background-color, var(--toolbar-bgcolor))
+    ),
     var(--lwt-header-image, none);
   pointer-events: auto;
+}
+
+.findbar-closebutton {
+  border-bottom-color: var(--chrome-content-separator-color) !important;
 }
 
 findbar > .findbar-container {
@@ -70,7 +85,10 @@ findbar > .findbar-container {
   padding: 3px;
 }
 .findbar-closebutton:hover > image {
-  background: var(--toolbarbutton-hover-background) !important;
+  background: var(
+    --toolbarbutton-background-color-hover,
+    var(--toolbarbutton-hover-background)
+  ) !important;
   border-radius: 4px;
 }
 findbar > .findbar-container > hbox {
