@@ -35,7 +35,8 @@ IFS=$'\x1f' read -r session_name project_dir model effort context_pct cost lines
 # context_pct is null until the first API response and again after /compact.
 [[ -z $session_name ]] && session_name="unnamed"
 [[ -z $context_pct ]] && context_pct="0"
-project_dir="${project_dir/#$HOME/\~}"
+tilde="~"
+project_dir="${project_dir/#"$HOME"/$tilde}"
 cost=$(printf '%.2f' "${cost:-0}")
 
 line1="session: $session_name  |  project: $project_dir"
