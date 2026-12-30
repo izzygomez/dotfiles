@@ -75,7 +75,7 @@
             ]
           },
           {
-            "description": "Emacs-style word navigation: Option-f for forward, Option-b for backward. Disabled in Emacs (GUI), iTerm2, & Cursor.",
+            "description": "Emacs-style word navigation: Option-f for forward, Option-b for backward. Disabled in Emacs (GUI), iTerm2, & Grok Build (fka Cursor).",
             "manipulators": [
               {
                 "conditions": [
@@ -126,7 +126,7 @@
             ]
           },
           {
-            "description": "Emacs-style line navigation: Ctrl-p for up, Ctrl-n for down. Disabled in Emacs (GUI), iTerm2, & Cursor.",
+            "description": "Emacs-style line navigation: Ctrl-p for up, Ctrl-n for down. Disabled in Emacs (GUI), iTerm2, & Grok Build (fka Cursor).",
             "manipulators": [
               {
                 "conditions": [
@@ -167,7 +167,7 @@
             ]
           },
           {
-            "description": "Emacs-style character navigation: Ctrl-f for forward, Ctrl-b for backward. Disabled in Emacs (GUI), iTerm2, & Cursor.",
+            "description": "Emacs-style character navigation: Ctrl-f for forward, Ctrl-b for backward. Disabled in Emacs (GUI), iTerm2, & Grok Build (fka Cursor).",
             "manipulators": [
               {
                 "conditions": [
@@ -208,7 +208,7 @@
             ]
           },
           {
-            "description": "Emacs-style text editing: Option-w for copy, Ctrl-w for cut, Ctrl-y for paste. Disabled in Emacs (GUI), iTerm2, & Cursor.",
+            "description": "Emacs-style text editing: Option-w for copy, Ctrl-w for cut, Ctrl-y for paste. Disabled in Emacs (GUI), iTerm2, & Grok Build (fka Cursor).",
             "manipulators": [
               {
                 "conditions": [

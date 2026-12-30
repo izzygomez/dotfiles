@@ -25,16 +25,16 @@
     ~/.config/rectangle.config.json:
       if: "[ `uname` = Darwin ]"
       path: rectangle.config.json
-    # Cursor stuff
+    # Grok Build (fka Cursor) stuff
     # these files are stored as .jsonc in this repo since they contain comments.
-    # Cursor expects .json filenames but parses them as JSONC under the hood,
-    # so the .json -> .jsonc symlinks work just fine.
+    # Grok Build (fka Cursor) expects .json filenames but parses them as JSONC
+    # under the hood, so the .json -> .jsonc symlinks work just fine.
     ~/Library/Application Support/Cursor/User/keybindings.json:
       if: "[ `uname` = Darwin ]"
-      path: cursor/keybindings.jsonc
+      path: grok-build/keybindings.jsonc
     ~/Library/Application Support/Cursor/User/settings.json:
       if: "[ `uname` = Darwin ]"
-      path: cursor/settings.jsonc
+      path: grok-build/settings.jsonc
     # Firefox stuff
     ~/Library/Application Support/Firefox/izzys-firefox-profile/chrome:
       if: "[ `uname` = Darwin ]"
@@ -96,9 +96,9 @@
     - command: ./claude/install-claude-settings.sh
       description: Applying Claude Code settings
       stdout: true
-    # Install Cursor extensions
-    # Reports drift between cursor/extensions.txt & what's installed. Run the
+    # Install Grok Build (fka Cursor) extensions
+    # Reports drift between grok-build/extensions.txt & what's installed. Run the
     # script directly to actually install the extensions.
-    - command: ./cursor/install-cursor-extensions.sh
-      description: Checking Cursor extensions
+    - command: ./grok-build/install-grok-build-extensions.sh
+      description: Checking Grok Build (fka Cursor) extensions
       stdout: true
