@@ -310,7 +310,7 @@
 			<key>Custom Directory</key>
 			<string>No</string>
 			<key>Custom Tab Title</key>
-			<string>‏‎ ‎</string>
+			<string> </string>
 			<key>Default Bookmark</key>
 			<string>No</string>
 			<key>Description</key>
@@ -351,7 +351,7 @@
 			</array>
 			<key>Keyboard Map</key>
 			<dict>
-				<key>0x5f-0xa0000-0x1b</key>
+				<key>0x5f-0xa0000-0x1b-0x1</key>
 				<dict>
 					<key>Action</key>
 					<integer>12</integer>
@@ -427,6 +427,8 @@
 			<key>Shortcut</key>
 			<string></string>
 			<key>Show Mark Indicators</key>
+			<false/>
+			<key>Show Rich Tab Content</key>
 			<false/>
 			<key>Silence Bell</key>
 			<true/>
@@ -519,9 +521,13 @@
 	<false/>
 	<key>QuitWhenAllWindowsClosed</key>
 	<true/>
+	<key>ScrollableSideTabBar</key>
+	<true/>
 	<key>ShowFullScreenTabBar</key>
 	<true/>
 	<key>ShowNewOutputIndicator</key>
+	<true/>
+	<key>ShowPaneTitles</key>
 	<true/>
 	<key>ShowWindowTitleWhenTabBarInvisible</key>
 	<true/>
@@ -537,6 +543,8 @@
 	<integer>0</integer>
 	<key>TabViewType</key>
 	<integer>0</integer>
+	<key>TabsHaveCloseButton</key>
+	<true/>
 	<key>UseBorder</key>
 	<false/>
 	<key>UseRecommendedAIModel</key>
