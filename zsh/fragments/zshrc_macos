@@ -33,14 +33,14 @@ else
     echo "zshrc_macos: iTerm2 not installed, can't set settings."
 fi
 
-if [ -d "/Applications/Cursor.app" ]; then
+if [ -d "/Applications/Grok Build.app" ] || [ -d "/Applications/Cursor.app" ]; then
     if command -v cursor &>/dev/null; then
         alias c="cursor"
     else
-        echo "zshrc_macos: Cursor CLI not installed. Open Cursor and run 'Shell Command: Install cursor command in PATH' from the Command Palette."
+        echo "zshrc_macos: Grok Build (fka Cursor) CLI not installed. Open Grok Build and run 'Shell Command: Install cursor command in PATH' from the Command Palette."
     fi
 else
-    echo "zshrc_macos: Cursor not installed, can't set settings."
+    echo "zshrc_macos: Grok Build (fka Cursor) not installed, can't set settings."
 fi
 
 # Set the default screenshot location to ~/Downloads when using Cmd+Shift+3/4.

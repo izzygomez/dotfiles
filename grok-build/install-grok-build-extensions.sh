@@ -1,11 +1,11 @@
 #!/bin/bash
 
-# Installs the Cursor extensions listed in extensions.txt & reports any that are
-# installed locally but missing from that list. Don't uninstall anything, just
-# report.
+# Installs the Grok Build (fka Cursor) extensions listed in extensions.txt &
+# reports any that are installed locally but missing from that list. Don't
+# uninstall anything, just report.
 #
 # Regenerate the list after installing something you want to keep with:
-#   cursor --list-extensions > cursor/extensions.txt
+#   cursor --list-extensions > grok-build/extensions.txt
 #
 # Run by dotbot from install.conf.yaml. Safe to re-run.
 
@@ -15,12 +15,12 @@ script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 list_file="$script_dir/extensions.txt"
 
 if ! command -v cursor >/dev/null; then
-    echo "install-cursor-extensions: cursor CLI not found, skipping."
+    echo "install-grok-build-extensions: cursor CLI not found, skipping."
     exit 0
 fi
 
 if [[ ! -f $list_file ]]; then
-    echo "install-cursor-extensions: no $list_file, skipping."
+    echo "install-grok-build-extensions: no $list_file, skipping."
     exit 0
 fi
 
@@ -35,23 +35,23 @@ comm -13 "$tmp_dir/tracked" "$tmp_dir/installed" >"$tmp_dir/untracked"
 comm -23 "$tmp_dir/tracked" "$tmp_dir/installed" >"$tmp_dir/missing"
 
 if [[ -s $tmp_dir/untracked ]]; then
-    echo "install-cursor-extensions: installed but not in extensions.txt:"
+    echo "install-grok-build-extensions: installed but not in extensions.txt:"
     sed 's/^/  /' "$tmp_dir/untracked"
     echo 'Add them to the list or uninstall them (cursor --uninstall-extension <extension-id>). Nothing was removed.'
     echo
 fi
 
 if [[ ! -s $tmp_dir/missing ]]; then
-    echo "install-cursor-extensions: all tracked extensions are installed."
+    echo "install-grok-build-extensions: all tracked extensions are installed."
     exit 0
 fi
 
-echo "install-cursor-extensions: in extensions.txt but not installed:"
+echo "install-grok-build-extensions: in extensions.txt but not installed:"
 sed 's/^/  /' "$tmp_dir/missing"
 
 # dotbot runs this without a terminal, so don't install unattended there.
 if [[ ! -t 0 ]]; then
-    echo "Not an interactive terminal; run ./cursor/install-cursor-extensions.sh to install."
+    echo "Not an interactive terminal; run ./grok-build/install-grok-build-extensions.sh to install."
     exit 0
 fi
 
