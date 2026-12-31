@@ -63,6 +63,10 @@ else
     echo "zshrc_macos: Docker Desktop not installed, can't set settings."
 fi
 
+# Include dotfiles in tab completion (e.g. `ls ~/<Tab>` lists `.config/`).
+# Must come after the last `compinit` (above), which resets `_comp_options`.
+_comp_options+=(globdots)
+
 ################################################################################
 # macOS settings config
 ################################################################################
