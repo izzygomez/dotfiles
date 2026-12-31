@@ -198,6 +198,19 @@ configure_ngrok() {
 }
 check_and_configure_packages ngrok -- configure_ngrok
 
+# Set up fzf/fzf-tab (fuzzy finder) to be used when tab-completing commands in
+# the shell, e.g. `ls ~/<Tab>`, `git checkout <Tab>`, etc.
+# Per [1], this must be loaded after the last `compinit` & before
+# zsh-autosuggestions & zsh-syntax-highlighting.
+# [1] https://github.com/Aloxaf/fzf-tab
+configure_fzf_tab() {
+    source /opt/homebrew/share/fzf-tab/fzf-tab.zsh
+    # the following line disables fzf-tab's default behavior when typing "/" in
+    # the picker, would rather it just be treated like a normal char
+    zstyle ':fzf-tab:*' continuous-trigger ''
+}
+check_and_configure_packages fzf fzf-tab -- configure_fzf_tab
+
 configure_zsh_autosuggestions() {
     # Per `brew install zsh-autosuggestions` instructions
     source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
