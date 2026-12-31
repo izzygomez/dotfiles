@@ -143,7 +143,12 @@ mark_rule = {
     "description": f"{RULE_PREFIX} mark: Ctrl-space sets/unsets the mark, Ctrl-g & Escape cancel it. Disabled in {EXCLUDED_NAMES}.",
     "manipulators": [
         *entries_that_stop_selecting("spacebar", ["control"]),
-        entry("spacebar", ["control"], [NOT_IN_EXCLUDED_APPS], [set_var(MARK, 1), set_var(DIRECTION, NONE)]),
+        entry(
+            "spacebar",
+            ["control"],
+            [NOT_IN_EXCLUDED_APPS],
+            [set_var(MARK, 1), set_var(DIRECTION, NONE)],
+        ),
         *entries_that_stop_selecting("g", ["control"]),
         *entries_that_stop_selecting("escape", None, after=[key("escape")]),
     ],
@@ -169,7 +174,12 @@ selecting_moves_rule = {
 for key_code, modifier, direction, send in SELECTING_MOVES:
     selecting_moves_rule["manipulators"] += [
         # The first move after Ctrl-Space records which way the cursor went.
-        entry(key_code, [modifier], [*WHILE_SELECTING, var_is(DIRECTION, NONE)], [set_var(DIRECTION, direction), send]),
+        entry(
+            key_code,
+            [modifier],
+            [*WHILE_SELECTING, var_is(DIRECTION, NONE)],
+            [set_var(DIRECTION, direction), send],
+        ),
         entry(key_code, [modifier], WHILE_SELECTING, [send]),
     ]
 
@@ -178,13 +188,18 @@ def simple_rule(description, mappings):
     """A rule of plain remaps: (key, modifier, what to send)."""
     return {
         "description": f"{RULE_PREFIX} {description} Disabled in {EXCLUDED_NAMES}.",
-        "manipulators": [entry(k, [mod], [NOT_IN_EXCLUDED_APPS], [send]) for k, mod, send in mappings],
+        "manipulators": [
+            entry(k, [mod], [NOT_IN_EXCLUDED_APPS], [send]) for k, mod, send in mappings
+        ],
     }
 
 
 word_rule = simple_rule(
     "word navigation: Option-f for forward, Option-b for backward.",
-    [("f", "option", key("right_arrow", "option")), ("b", "option", key("left_arrow", "option"))],
+    [
+        ("f", "option", key("right_arrow", "option")),
+        ("b", "option", key("left_arrow", "option")),
+    ],
 )
 line_rule = simple_rule(
     "line navigation: Ctrl-p for up, Ctrl-n for down.",
@@ -203,8 +218,18 @@ editing_rule = {
     "manipulators": [
         *entries_that_stop_selecting("w", ["option"], before=[copy]),
         entry("w", ["option"], [NOT_IN_EXCLUDED_APPS], [copy]),
-        entry("w", ["control"], [NOT_IN_EXCLUDED_APPS], [key("x", "command"), *STOP_SELECTING]),
-        entry("y", ["control"], [NOT_IN_EXCLUDED_APPS], [key("v", "command"), *STOP_SELECTING]),
+        entry(
+            "w",
+            ["control"],
+            [NOT_IN_EXCLUDED_APPS],
+            [key("x", "command"), *STOP_SELECTING],
+        ),
+        entry(
+            "y",
+            ["control"],
+            [NOT_IN_EXCLUDED_APPS],
+            [key("v", "command"), *STOP_SELECTING],
+        ),
     ],
 }
 
@@ -234,7 +259,7 @@ for rule in RULES:
 
 def is_generated(rule):
     description = rule.get("description", "")
-    return description.startswith(GENERATED_TAG) or description.startswith(RULE_PREFIX)
+    return description.startswith((GENERATED_TAG, RULE_PREFIX))
 
 
 # --- Writing karabiner.json --------------------------------------------------
@@ -249,7 +274,9 @@ def to_json(data):
         if isinstance(o, dict):
             if len(o) == 1 and not isinstance(next(iter(o.values())), dict):
                 token = f"@@{len(inline)}@@"
-                inline[token] = json.dumps(o, ensure_ascii=False, separators=(", ", ": "))
+                inline[token] = json.dumps(
+                    o, ensure_ascii=False, separators=(", ", ": ")
+                )
                 return token
             return {k: mark_inline(v) for k, v in o.items()}
         if isinstance(o, list):
