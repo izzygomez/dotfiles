@@ -71,6 +71,16 @@ repos:
         files: '\.(sh|bash)$'
         exclude: '^(dotbot|copilot\.el|zsh)/'
 
+  # Ruff — Python linting & formatting
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check # linter
+        args: [--fix] # auto-fix issues when possible
+        exclude: '^(dotbot|copilot\.el)/'
+      - id: ruff-format # formatter
+        exclude: '^(dotbot|copilot\.el)/'
+
   # Prettier — multi-language formatting
   - repo: https://github.com/rbubley/mirrors-prettier
     rev: "v3.10.2"
