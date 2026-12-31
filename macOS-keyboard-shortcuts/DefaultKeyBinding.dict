@@ -42,5 +42,8 @@
     "^w" = "cut:";
     "^y" = "paste:";
 
-    /* TODO add something for "marking", i.e. C-space in Emacs */
+    /*
+     * Marking (C-space in Emacs) lives only in Karabiner.
+     * See README.md's "Generated Emacs-style rules" section.
+     */
 }

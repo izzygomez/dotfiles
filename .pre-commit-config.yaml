@@ -80,3 +80,16 @@ repos:
         # format everything it supports — this repo mixes many config formats.
         types_or: [javascript, json, yaml, css, markdown]
         exclude: '^(dotbot|copilot\.el)/'
+
+  # Check that the Emacs rules in karabiner.json match what
+  # generate-emacs-rules.py would produce, e.g. would fail if you edited the
+  # script but didn't rerun it, or edited those rules by hand. Fix by running
+  # the script & staging karabiner.json.
+  - repo: local
+    hooks:
+      - id: karabiner-emacs-rules
+        name: karabiner emacs-style rules are up to date
+        entry: macOS-keyboard-shortcuts/karabiner/generate-emacs-rules.py --check
+        language: unsupported
+        files: '^macOS-keyboard-shortcuts/karabiner/(karabiner\.json|generate-emacs-rules\.py)$'
+        pass_filenames: false

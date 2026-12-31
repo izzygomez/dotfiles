@@ -9,11 +9,23 @@ This directory contains two complementary configuration systems to ensure consis
 - **Karabiner-Elements** (`karabiner/karabiner.json`) - System-wide keyboard modifications
 - **DefaultKeyBinding.dict** - Native macOS Cocoa text field bindings
 
-Rules should be implemented in **both** locations to maximize compatibility:
+Rules should be implemented in _both_ locations to maximize compatibility:
 
 - Karabiner-Elements provides broad system-wide coverage including web browsers & non-Cocoa apps
 - DefaultKeyBinding.dict provides native Cocoa support with proper text editing semantics
 - Smart exclusions prevent conflicts in certain environments (Emacs GUI, iTerm2)
+
+Exception: Emacs-style marking (Ctrl-Space) is Karabiner-only.
+
+## Generated Emacs-style rules
+
+The "Emacs-style" rules in `karabiner/karabiner.json` are generated. Edit
+`karabiner/generate-emacs-rules.py` instead, then run the script to apply
+changes:
+
+```shell
+./macOS-keyboard-shortcuts/karabiner/generate-emacs-rules.py
+```
 
 ## Documentation
 
